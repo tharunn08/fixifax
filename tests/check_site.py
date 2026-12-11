@@ -221,6 +221,8 @@ def check_contact_form(r, page, base, outbox, private):
     mails = [p.read_text(errors='ignore') for p in outbox.glob('*.eml')]
     r.check(any('To: sales@ixitek.com' in m and 'Reply-To: Test Person <test.person@example.com>' in m for m in mails),
             'contact: email addressed to sales@ixitek.com with Reply-To = customer')
+    health = page.request.get(base + '/api/health.php').json()
+    r.check((health.get('last_enquiry_email') or {}).get('result') == 'sent', f"health check reports the last email as sent {health.get('last_enquiry_email')}")
 
 
 def check_spreadsheet(r, page, base):

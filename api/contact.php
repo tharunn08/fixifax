@@ -187,6 +187,13 @@ if (!$skipMail) {
         error_log("FixiFax contact form: email for $reference not sent: " . $result['error']);
     }
 }
+if ($storage['dir'] !== null) { // outcome of the latest email, shown (without personal data) by /api/health.php
+    @file_put_contents($storage['dir'] . '/last-email.json', json_encode([
+        'at' => gmdate('c'),
+        'result' => str_starts_with($mailStatus, 'sent') ? 'sent' : (str_starts_with($mailStatus, 'stored only') ? 'stored-only' : 'failed'),
+        'transport' => $mailer->transport(),
+    ]), LOCK_EX);
+}
 
 // Save the enquiry (always, so nothing is lost if email delivery fails).
 $stored = false;
