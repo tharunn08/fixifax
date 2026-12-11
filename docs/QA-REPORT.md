@@ -79,7 +79,7 @@ The plan clicked is pre-selected on the form (`/contact/?plan=professional`), "G
 - **Legal review:** Privacy Policy and Terms name Ixitek Solutions LLP (Bangalore) and Ixitek Solutions LLC (Sacramento) as operator and set Indian law / Bengaluru courts. Please have them reviewed before relying on them.
 - **FAQ vs pricing:** the FAQ says outbound faxes carry "a per-page service fee", while pricing says there is no per-page charge. Kept as written.
 - **Status page:** components show "Operational" from `status/status.json`. Keep that file accurate (or connect real monitoring); only the website row is checked automatically.
-- **Email delivery:** PHP `mail()` works but Hostinger limits it to 100 a day and it can land in spam. For best delivery add the SMTP settings file described in the README (needs the sales@ixitek.com password, which only you should enter).
+- **Email delivery — action needed:** on the live server Hostinger refuses PHP `mail()` from this site (`mail() returned false` in the error log for the test enquiry FX-261211-5ED270 and for FX-261211-789A93). Both enquiries were saved to `fixifax-private/enquiries.csv`, so nothing is lost, but no email goes out until SMTP is set up. Fix: create `/home/u935782097/domains/fixifax.com/fixifax-private/config.php` with the sales@ixitek.com SMTP settings (template in the README; the password must be entered by the mailbox owner). `/api/health.php` then shows `"mail_transport": "smtp"` and the result of the latest email.
 - **Competitor prices** in the comparison table and calculator are from the original page and may be out of date.
 
 ## 6a. Test results (local build, 11 Dec 2026)
