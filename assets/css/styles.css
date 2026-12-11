@@ -192,6 +192,12 @@ section[id], main { scroll-margin-top: calc(var(--header-h) + 8px); }
 }
 .brand-name { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; letter-spacing: -0.03em; }
 .brand-light, .brand-light:hover { color: var(--white); }
+.brand-tag {
+  align-self: center; margin-top: 4px; margin-left: 2px;
+  font-family: var(--font-sans); font-size: 0.875rem; font-weight: 500; letter-spacing: 0;
+  color: var(--ink-500); white-space: nowrap;
+}
+.brand-light .brand-tag { color: var(--ink-400); }
 
 /* ---------- Header ---------- */
 .site-header {
@@ -806,6 +812,15 @@ main p a:not(.btn), main li a:not(.btn), .callout a { text-decoration: underline
 .form-status-error { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
 .form-status-error a { color: #991b1b; text-decoration: underline; }
 .btn.is-loading { opacity: .75; cursor: progress; }
+.form-status-ok { background: var(--emerald-50); border: 1px solid var(--emerald-200); color: var(--emerald-800); }
+.setup-card { display: grid; gap: 18px; }
+.setup-card h1 { font-size: 1.6rem; font-weight: 800; }
+.setup-card p { color: var(--ink-600); }
+.setup-note { font-size: 0.88rem; }
+.setup-note code { font-size: 0.85em; padding: 2px 6px; border-radius: 6px; background: var(--ink-50); border: 1px solid var(--ink-100); }
+.field input[readonly] { background: var(--ink-50); color: var(--ink-600); }
+.field input[type="password"] { width: 100%; font: inherit; font-size: 0.95rem; color: var(--ink-900); padding: 11px 14px; border-radius: 10px; border: 1px solid var(--ink-200); background: var(--white); }
+.field input[type="password"]:focus { outline: none; border-color: var(--brand-500); box-shadow: 0 0 0 4px rgba(47, 111, 228, 0.15); }
 .btn:disabled { opacity: .6; cursor: not-allowed; box-shadow: none; }
 
 /* Contact page */
@@ -933,6 +948,8 @@ main p a:not(.btn), main li a:not(.btn), .callout a { text-decoration: underline
   .foot-bottom .disclaimer { text-align: left; }
   .mobile-menu-actions { grid-template-columns: 1fr; }
   .brand-name { font-size: 1.2rem; }
+  .brand-tag { font-size: 0.75rem; margin-left: 0; }
+  .topbar .brand { gap: 8px; }
   .form-row { grid-template-columns: 1fr; }
   .form-card { padding: 22px 18px; }
   .calc-head, .calc-form, .calc-results { padding-left: 18px; padding-right: 18px; }

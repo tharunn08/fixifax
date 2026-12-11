@@ -56,6 +56,8 @@ tests/check_site.py              automated checks (see below)
 1. **Emails the enquiry to sales@ixitek.com**, with Reply-To set to the customer, so you can answer straight from your inbox.
 2. **Saves it** to `enquiries.csv` in a private folder **outside the web root**: on Hostinger `/home/u935782097/domains/fixifax.com/fixifax-private/enquiries.csv` (open it from hPanel → File Manager). Each row records whether the email was sent, so no enquiry is lost even if email fails.
 
+**Connecting email (one time):** open **https://fixifax.com/api/setup-email.php**, enter the sales@ixitek.com mailbox password and press *Check and connect*. The page logs in to smtp.hostinger.com, sends a confirmation email, and only then saves the settings privately; afterwards it locks itself. (PHP `mail()` is refused on this hosting account, so email does not go out until this is done — enquiries are still saved.)
+
 By default the email is sent with PHP `mail()` (Hostinger limit: 100 a day; the form stops emailing at 90 and keeps saving). For better delivery, use authenticated SMTP: create `fixifax-private/config.php` on the server (never in this repository):
 
 ```php

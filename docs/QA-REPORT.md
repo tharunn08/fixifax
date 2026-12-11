@@ -74,12 +74,16 @@ The plan clicked is pre-selected on the form (`/contact/?plan=professional`), "G
 7. (Found in testing) elements with a `display` style ignored the `hidden` attribute — the form's thank-you panel would have shown before sending → global fix + tests.
 8. (Found in testing) wide code samples pushed the Webhook guide wider than phone screens → layout fixed; the overflow test now checks every element on every page at 7 widths.
 
+## 5a. Header tagline
+
+"An Ixitek.com Offer" is shown next to the FixiFax logo in the header and footer of every page (tested on all 11 pages).
+
 ## 6. Still needs your decision
 
 - **Legal review:** Privacy Policy and Terms name Ixitek Solutions LLP (Bangalore) and Ixitek Solutions LLC (Sacramento) as operator and set Indian law / Bengaluru courts. Please have them reviewed before relying on them.
 - **FAQ vs pricing:** the FAQ says outbound faxes carry "a per-page service fee", while pricing says there is no per-page charge. Kept as written.
 - **Status page:** components show "Operational" from `status/status.json`. Keep that file accurate (or connect real monitoring); only the website row is checked automatically.
-- **Email delivery — action needed:** on the live server Hostinger refuses PHP `mail()` from this site (`mail() returned false` in the error log for the test enquiry FX-261211-5ED270 and for FX-261211-789A93). Both enquiries were saved to `fixifax-private/enquiries.csv`, so nothing is lost, but no email goes out until SMTP is set up. Fix: create `/home/u935782097/domains/fixifax.com/fixifax-private/config.php` with the sales@ixitek.com SMTP settings (template in the README; the password must be entered by the mailbox owner). `/api/health.php` then shows `"mail_transport": "smtp"` and the result of the latest email.
+- **Email delivery — action needed:** on the live server Hostinger refuses PHP `mail()` from this site (`mail() returned false` in the error log for the test enquiry FX-261211-5ED270 and for FX-261211-789A93). Both enquiries were saved to `fixifax-private/enquiries.csv`, so nothing is lost, but no email goes out until SMTP is set up. A diagnostic on the live server showed Hostinger's `hsendmail` refuses every PHP `mail()` call from this hosting account, whatever the sender (the account hosts 20+ sites and Hostinger caps PHP mail per account). Fix: open https://fixifax.com/api/setup-email.php once and enter the sales@ixitek.com password — it verifies the login with smtp.hostinger.com, sends a confirmation email and saves the settings privately (tested end to end against a TLS mail server). `/api/health.php` then shows `"mail_transport": "smtp"` and the result of the latest email.
 - **Competitor prices** in the comparison table and calculator are from the original page and may be out of date.
 
 ## 6a. Test results (local build, 11 Dec 2026)

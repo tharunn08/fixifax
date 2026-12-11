@@ -309,7 +309,9 @@ def main():
                     if w == 1440:
                         h1 = page.eval_on_selector_all('h1', 'e => e.length')
                         has = page.evaluate("() => !!document.querySelector('.site-header') && !!document.querySelector('footer') && document.title.length > 5")
-                        r.check(h1 == 1 and has, f'{path}: one h1, header, footer, title')
+                        tags = page.eval_on_selector_all('.brand-tag', 'els => els.map(e => e.textContent)')
+                        r.check(h1 == 1 and has and tags == ['An Ixitek.com Offer'] * 2,
+                                f'{path}: one h1, header, footer, title, "An Ixitek.com Offer" beside both logos')
                 r.check(not overflow, f'{w}px: no horizontal overflow on {len(pages_to_load)} page(s) {overflow or ""}')
                 if w == 1440:
                     page.goto(base + '/', wait_until='networkidle')
@@ -322,6 +324,9 @@ def main():
                     check_status_and_tabs(r, page, base)
                     if not remote:
                         check_contact_form(r, page, base, outbox, private)
+                        setup = page.request.get(base + '/api/setup-email.php')
+                        r.check(setup.status == 200 and 'Check and connect' in setup.text() and 'noindex' in (setup.headers.get('x-robots-tag') or ''),
+                                'email setup page loads (not indexed by search engines)')
                     crawl_links(r, ctx, base)
                 if w == 390:
                     page.goto(base + '/', wait_until='networkidle')
