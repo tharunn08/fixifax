@@ -234,7 +234,7 @@
   },
   {
    "section": "pricing",
-   "text": "10,000 pages fax pages/mo (1 block)",
+   "text": "10,000 fax pages/mo (1 block)",
    "count": 1
   },
   {
@@ -294,7 +294,7 @@
   },
   {
    "section": "pricing",
-   "text": "50,000 pages fax pages/mo (5 blocks)",
+   "text": "50,000 fax pages/mo (5 blocks)",
    "count": 1
   },
   {
@@ -319,7 +319,7 @@
   },
   {
    "section": "pricing",
-   "text": "200,000 pages fax pages/mo (20 blocks)",
+   "text": "200,000 fax pages/mo (20 blocks)",
    "count": 1
   },
   {
@@ -334,7 +334,7 @@
   },
   {
    "section": "pricing",
-   "text": "Custom/mo",
+   "text": "Custom",
    "count": 1
   },
   {
@@ -344,7 +344,7 @@
   },
   {
    "section": "pricing",
-   "text": "Custom volume fax pages/mo (custom block)",
+   "text": "Custom fax page volume (custom blocks)",
    "count": 1
   },
   {
@@ -484,7 +484,7 @@
   },
   {
    "section": "comparison",
-   "text": "Published retail pricing (as researched). All competitors below bundle phone numbers and telemetry into the price — we do not.",
+   "text": "Published retail pricing (as researched). All competitors below bundle phone numbers and telephony into the price — we do not.",
    "count": 1
   },
   {
@@ -937,13 +937,13 @@
    "section": "header",
    "text": "Get Started",
    "original_href": "#contact",
-   "expected_href": "#contact"
+   "expected_href": "/contact/?topic=trial"
   },
   {
    "section": "header",
    "text": "Contact Sales",
    "original_href": "#contact",
-   "expected_href": "mailto:sales@ixitek.com"
+   "expected_href": "/contact/"
   },
   {
    "section": "hero",
@@ -961,37 +961,37 @@
    "section": "pricing",
    "text": "Select Plan",
    "original_href": "onclick",
-   "expected_href": "mailto:sales@ixitek.com"
+   "expected_href": "/contact/?plan=starter"
   },
   {
    "section": "pricing",
    "text": "Select Plan",
    "original_href": "onclick",
-   "expected_href": "mailto:sales@ixitek.com"
+   "expected_href": "/contact/?plan=professional"
   },
   {
    "section": "pricing",
    "text": "Select Plan",
    "original_href": "onclick",
-   "expected_href": "mailto:sales@ixitek.com"
+   "expected_href": "/contact/?plan=business"
   },
   {
    "section": "pricing",
    "text": "Contact Sales",
    "original_href": "onclick",
-   "expected_href": "mailto:sales@ixitek.com"
+   "expected_href": "/contact/?plan=enterprise"
   },
   {
    "section": "pricing",
    "text": "Contact Sales",
    "original_href": "mailto:(old address)",
-   "expected_href": "mailto:sales@ixitek.com"
+   "expected_href": "/contact/?topic=custom-volume"
   },
   {
    "section": "contact",
    "text": "Contact Sales",
    "original_href": "mailto:(old address)",
-   "expected_href": "mailto:sales@ixitek.com"
+   "expected_href": "/contact/"
   },
   {
    "section": "contact",
@@ -1021,7 +1021,7 @@
    "section": "footer",
    "text": "Savings Calculator",
    "original_href": "#pricing",
-   "expected_href": "#pricing"
+   "expected_href": "#savings-calculator"
   },
   {
    "section": "footer",
@@ -1033,43 +1033,43 @@
    "section": "footer",
    "text": "Terms of Service",
    "original_href": "#",
-   "expected_href": "pending"
+   "expected_href": "/terms/"
   },
   {
    "section": "footer",
    "text": "Privacy Policy",
    "original_href": "#",
-   "expected_href": "pending"
+   "expected_href": "/privacy/"
   },
   {
    "section": "footer",
    "text": "Contact Sales",
    "original_href": "#",
-   "expected_href": "mailto:sales@ixitek.com"
+   "expected_href": "/contact/"
   },
   {
    "section": "footer",
    "text": "Webhook API",
    "original_href": "#",
-   "expected_href": "pending"
+   "expected_href": "/integrations/webhook-api/"
   },
   {
    "section": "footer",
    "text": "CRM Connectors",
    "original_href": "#",
-   "expected_href": "pending"
+   "expected_href": "/integrations/crm-connectors/"
   },
   {
    "section": "footer",
    "text": "Spreadsheet Import",
    "original_href": "#",
-   "expected_href": "pending"
+   "expected_href": "/integrations/spreadsheet-import/"
   },
   {
    "section": "footer",
    "text": "Status Page",
    "original_href": "#",
-   "expected_href": "pending"
+   "expected_href": "/status/"
   }
  ],
  "decorations": [
@@ -1118,5 +1118,44 @@
    "glyph": "📤",
    "note": "benefit icon (emoji) - replaced by SVG icon"
   }
- ]
+ ],
+ "approved_changes": [
+  {
+   "date": "2026-12-11",
+   "from": "10,000 pages fax pages/mo (1 block)",
+   "to": "10,000 fax pages/mo (1 block)",
+   "reason": "copy bug fixed at the owner's request (\"fix all issues and bugs\")"
+  },
+  {
+   "date": "2026-12-11",
+   "from": "50,000 pages fax pages/mo (5 blocks)",
+   "to": "50,000 fax pages/mo (5 blocks)",
+   "reason": "copy bug fixed at the owner's request (\"fix all issues and bugs\")"
+  },
+  {
+   "date": "2026-12-11",
+   "from": "200,000 pages fax pages/mo (20 blocks)",
+   "to": "200,000 fax pages/mo (20 blocks)",
+   "reason": "copy bug fixed at the owner's request (\"fix all issues and bugs\")"
+  },
+  {
+   "date": "2026-12-11",
+   "from": "Custom/mo",
+   "to": "Custom",
+   "reason": "copy bug fixed at the owner's request (\"fix all issues and bugs\")"
+  },
+  {
+   "date": "2026-12-11",
+   "from": "Custom volume fax pages/mo (custom block)",
+   "to": "Custom fax page volume (custom blocks)",
+   "reason": "copy bug fixed at the owner's request (\"fix all issues and bugs\")"
+  },
+  {
+   "date": "2026-12-11",
+   "from": "Published retail pricing (as researched). All competitors below bundle phone numbers and telemetry into the price — we do not.",
+   "to": "Published retail pricing (as researched). All competitors below bundle phone numbers and telephony into the price — we do not.",
+   "reason": "copy bug fixed at the owner's request (\"fix all issues and bugs\")"
+  }
+ ],
+ "links_note": "Contact actions open the /contact/ form (delivers to sales@ixitek.com); footer pages built 2026-12-11."
 }

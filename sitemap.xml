@@ -1,7 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://fixifax.com/contact/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://fixifax.com/integrations/crm-connectors/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
     <loc>https://fixifax.com/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://fixifax.com/integrations/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://fixifax.com/privacy/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://fixifax.com/integrations/spreadsheet-import/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://fixifax.com/status/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://fixifax.com/terms/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://fixifax.com/integrations/webhook-api/</loc>
     <lastmod>2026-12-11</lastmod>
   </url>
 </urlset>

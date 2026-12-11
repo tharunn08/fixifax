@@ -1,56 +1,87 @@
 # FixiFax website
 
-Production source for **https://fixifax.com** — the marketing site for FixiFax, white-label internet fax with bring-your-own VoIP carrier.
+Production source for **https://fixifax.com** — the website for FixiFax, white-label internet fax with bring-your-own VoIP carrier.
 
-- Static site: plain HTML, CSS and JavaScript. No build step, no backend, no third-party requests.
+- Static pages (HTML, CSS, JavaScript) plus one small PHP endpoint for the contact form. No database, no third-party requests, no cookies.
 - Visual design follows the Ixitek brand system (colours, type and components taken from ixitek.com). FixiFax keeps its own name and FX mark.
-- Contact address used by every contact action: **sales@ixitek.com**.
+- Every sales enquiry goes to **sales@ixitek.com**.
+
+## Pages
+
+| URL | What it is |
+|---|---|
+| `/` | Home: how it works, pricing, savings calculator, provider comparison, FAQ |
+| `/contact/` | Contact Sales form (saves and emails each enquiry) |
+| `/contact/thank-you/` | Confirmation page for browsers without JavaScript |
+| `/privacy/`, `/terms/` | Privacy Policy, Terms of Service |
+| `/integrations/` | Overview of the integration pages |
+| `/integrations/webhook-api/` | How faxes are delivered to your HTTPS endpoint, with Node.js / PHP / Python receivers |
+| `/integrations/crm-connectors/` | Getting faxes into Salesforce, HubSpot, Zoho CRM, Dynamics 365 or any CRM |
+| `/integrations/spreadsheet-import/` | Number → URL spreadsheet template and an in-browser checker |
+| `/status/` | Service status (edit `status/status.json`) |
 
 ## Structure
 
 ```
-index.html                 the site (one page)
-404.html                   not-found page
-.htaccess                  HTTPS + www→apex redirects, security headers, caching (Apache/LiteSpeed)
-robots.txt, sitemap.xml, site.webmanifest, favicon.ico
-assets/css/styles.css      all styles; brand colours are CSS variables at the top
-assets/js/boot.js          sets the `js` class before first paint (for entrance animations)
-assets/js/main.js          pricing cards, FAQ accordion, mobile menu, scroll effects
-assets/fonts/              Inter + Plus Jakarta Sans (self-hosted, SIL OFL)
-assets/img/                FX mark, favicons, social share image
-docs/CONTENT-INVENTORY.md  every text item and link from the original page
-docs/QA-REPORT.md          redesign notes, test results and open items
-tests/content-inventory.json   machine-readable inventory used by the checks
-tests/check_site.py        automated checks (content, links, email, FAQ, menu, overflow, errors)
+src/layout.html, src/partials/   shared page shell, header and footer
+src/pages/*.html                 page content (first line = page settings)
+tools/build.py                   builds the HTML pages and sitemap.xml from src/
+index.html, contact/, privacy/ … built pages (committed — the server serves them as-is)
+api/contact.php                  contact form endpoint
+api/health.php                   health check used by the status page
+api/lib/                         shared PHP (storage, mailer) — blocked from the web
+assets/css/styles.css            all styles; brand colours are CSS variables at the top
+assets/js/                       main.js (all pages), contact.js, status.js, spreadsheet.js, docs.js
+status/status.json               published service status
+tests/check_site.py              automated checks (see below)
+.htaccess                        HTTPS + www→apex redirects, security headers, caching, blocked folders
 ```
 
-## Editing content
+## Editing
 
-- **Plans and prices on the cards** live in the `plans` object at the top of `assets/js/main.js`.
-- **Block pricing table, comparison table, FAQs and all other copy** are in `index.html`.
-- **Contact email:** search for `sales@ixitek.com` (`index.html`, and `CONTACT_EMAIL` in `main.js`).
-- **Colours:** change the tokens in `:root` at the top of `assets/css/styles.css`; components use the semantic aliases (`--color-primary`, etc.).
-- After changing CSS or JS, bump the `?v=` number on the `<link>`/`<script>` tags in `index.html` so browsers pick up the new file.
+1. Change files in `src/` (or `assets/`, `status/status.json`).
+2. Run `python3 tools/build.py` to rebuild the pages.
+3. If you changed CSS or JS, bump `VERSION` in `tools/build.py` and rebuild, so browsers fetch the new files.
+4. Run the checks, commit and push.
 
-If you intentionally change wording, update `tests/content-inventory.json` too, otherwise the content check will (correctly) fail.
+- **Plans and prices on the cards:** the `plans` object in `assets/js/main.js`. Block table, comparison table, FAQs: `src/pages/index.html`.
+- **Calculator figures:** `BLOCK_PRICE`, `BLOCK_PAGES` and `BUNDLED` in `assets/js/main.js`.
+- **Status page:** edit `status/status.json` (statuses: `operational`, `degraded`, `partial_outage`, `major_outage`, `maintenance`; add incidents newest first) and update `updated`.
+- If you change original wording on the home page on purpose, update `tests/content-inventory.json` too.
 
-## Run locally
+## Contact form
 
-```bash
-python3 -m http.server 8000      # then open http://localhost:8000
+`POST /api/contact.php` validates the form, blocks spam (hidden field, 2-second timer, 5 enquiries per 15 minutes per IP) and then:
+
+1. **Emails the enquiry to sales@ixitek.com**, with Reply-To set to the customer, so you can answer straight from your inbox.
+2. **Saves it** to `enquiries.csv` in a private folder **outside the web root**: on Hostinger `/home/u935782097/domains/fixifax.com/fixifax-private/enquiries.csv` (open it from hPanel → File Manager). Each row records whether the email was sent, so no enquiry is lost even if email fails.
+
+By default the email is sent with PHP `mail()` (Hostinger limit: 100 a day; the form stops emailing at 90 and keeps saving). For better delivery, use authenticated SMTP: create `fixifax-private/config.php` on the server (never in this repository):
+
+```php
+<?php return [
+    'smtp' => [
+        'host' => 'smtp.hostinger.com',
+        'port' => 465,               // or 587 with 'secure' => 'tls'
+        'secure' => 'ssl',
+        'username' => 'sales@ixitek.com',
+        'password' => 'the mailbox password',
+    ],
+];
 ```
+
+`GET /api/health.php` shows whether storage and email are ready (`mail_transport` becomes `smtp` once the file is in place).
 
 ## Checks
 
 ```bash
-pip install playwright
-python -m playwright install chromium
-python3 tests/check_site.py                       # checks the local copy
-python3 tests/check_site.py https://fixifax.com/  # checks the live site
+pip install playwright && python -m playwright install chromium   # PHP 8 is also needed
+python3 tests/check_site.py                        # full local check, including a real form submission
+python3 tests/check_site.py https://fixifax.com/   # read-only check of the live site
 ```
 
-The same checks run on GitHub Actions for every push and pull request (`.github/workflows/site-checks.yml`).
+They cover: pages built from `src/`, every original text item and link, every page and internal link, overflow at 7 screen widths, console errors, FAQ, mobile menu, pricing cards, calculator maths, contact form (saved + emailed), spreadsheet checker, status page and code tabs. GitHub Actions runs them on every push (`.github/workflows/site-checks.yml`).
 
 ## Deployment
 
-Hosted on Hostinger web hosting. The `main` branch is deployed to the `fixifax.com` document root; files that are not part of the public site (`docs/`, `tests/`, `.github/`, `README.md`) are blocked from the web by `.htaccess`. No credentials or secrets are stored in this repository.
+Hostinger Business plan (same plan as ixitek.com). The repository's `main` branch is cloned into the `fixifax.com` document root; after pushing, redeploy from hPanel (Websites → fixifax.com → Advanced → Git → Deploy) or ask for automatic deployment to be enabled. `docs/`, `tests/`, `src/`, `tools/`, `api/lib/`, `storage/` and `.github/` are blocked from the web by `.htaccess`. No credentials are stored in this repository.

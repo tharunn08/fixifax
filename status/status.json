@@ -1,0 +1,12 @@
+{
+  "_help": "Edit this file to publish FixiFax service status. status: operational | degraded | partial_outage | major_outage | maintenance. Update 'updated' (UTC) whenever you change it. Add incidents newest first.",
+  "updated": "2026-12-11T12:30:00Z",
+  "components": [
+    { "id": "inbound", "name": "Inbound fax reception (T.38)", "status": "operational" },
+    { "id": "pdf", "name": "PDF conversion", "status": "operational" },
+    { "id": "webhook", "name": "Webhook delivery", "status": "operational" },
+    { "id": "outbound", "name": "Outbound fax placement", "status": "operational" },
+    { "id": "api", "name": "API", "status": "operational" }
+  ],
+  "incidents": []
+}

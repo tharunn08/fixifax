@@ -15,3 +15,8 @@ tests/output/
 .env.*
 *.pem
 *.key
+
+# Contact-form data written on the server (fallback location) — never commit
+storage/*
+!storage/.htaccess
+fixifax-private/

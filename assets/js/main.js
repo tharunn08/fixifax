@@ -3,9 +3,9 @@
 (function () {
   'use strict';
 
-  /* Official contact address. Every contact action on the site uses this. */
-  var CONTACT_EMAIL = 'sales@ixitek.com';
-  var MAILTO = 'mailto:' + CONTACT_EMAIL;
+  /* Every "Contact Sales" / "Select Plan" action opens the contact form, which delivers
+     to sales@ixitek.com. The plan is passed along so the form is pre-filled. */
+  var CONTACT_PAGE = '/contact/';
 
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -33,12 +33,13 @@
 
     order.forEach(function (key, i) {
       var p = plans[key];
-      // Text logic below is identical to the original renderPricing().
       var price = p.monthly === null ? 'Custom' : '$' + p.monthly.toLocaleString('en-US');
       var pagesTxt = p.pages === null ? 'Custom volume' : p.pages.toLocaleString('en-US') + ' pages';
       var blocksTxt = p.blocks === null ? 'Custom blocks' : p.blocks + ' block' + (p.blocks !== 1 ? 's' : '') + ' (' + pagesTxt + ')';
       var isEnterprise = key === 'enterprise';
-      var blockCountTxt = (p.blocks === null ? 'custom' : p.blocks) + ' block' + (p.blocks !== 1 && p.blocks !== null ? 's' : '');
+      var volumeTxt = p.pages === null
+        ? 'Custom fax page volume (custom blocks)'
+        : p.pages.toLocaleString('en-US') + ' fax pages/mo (' + p.blocks + ' block' + (p.blocks !== 1 ? 's' : '') + ')';
 
       var card = document.createElement('article');
       card.className = 'card reveal' + (p.popular ? ' popular' : '');
@@ -49,10 +50,10 @@
         (p.popular ? '<div class="popular-tag">Most Popular</div>' : '') +
         '<h3 id="plan-' + key + '">' + escapeHtml(p.name) + '</h3>' +
         '<div class="sub">' + escapeHtml(p.sub) + '</div>' +
-        '<div class="price">' + escapeHtml(price) + '<span class="mo">/mo</span></div>' +
+        '<div class="price">' + escapeHtml(price) + (p.monthly === null ? '' : '<span class="mo">/mo</span>') + '</div>' +
         '<div class="pages">' + escapeHtml(blocksTxt) + '</div>' +
         '<ul class="features">' +
-          '<li><span class="ok" aria-hidden="true">✓</span><span>' + escapeHtml(pagesTxt) + ' fax pages/mo (' + escapeHtml(blockCountTxt) + ')</span></li>' +
+          '<li><span class="ok" aria-hidden="true">✓</span><span>' + escapeHtml(volumeTxt) + '</span></li>' +
           '<li><span class="ok" aria-hidden="true">✓</span><span>No per-page overage — buy whole blocks</span></li>' +
           '<li><span class="ok" aria-hidden="true">✓</span><span>Webhook PDF delivery</span></li>' +
           '<li><span class="ok" aria-hidden="true">✓</span><span>API access</span></li>' +
@@ -63,7 +64,7 @@
             '<span class="visually-hidden">' + (isEnterprise ? ' — included' : ' — not included') + '</span>' +
           '</li>' +
         '</ul>' +
-        '<a class="btn ' + (p.popular ? 'btn-primary' : 'btn-secondary') + ' plan-btn" href="' + MAILTO + '">' +
+        '<a class="btn ' + (p.popular ? 'btn-primary' : 'btn-secondary') + ' plan-btn" href="' + CONTACT_PAGE + '?plan=' + key + '">' +
           (isEnterprise ? 'Contact Sales' : 'Select Plan') +
         '</a>';
 
@@ -207,6 +208,114 @@
   }
 
   /* ------------------------------------------------------------------
+     Savings calculator — FixiFax: $150 per 10,000-page block per month,
+     whole blocks. Bundled providers: entry plan per number, its included
+     pages, $0.10 per extra page (figures from the comparison table).
+     ------------------------------------------------------------------ */
+  var BLOCK_PAGES = 10000;
+  var BLOCK_PRICE = 150;
+  var BUNDLED = {
+    faxplus: { label: 'Fax.Plus Basic', monthly: 6.99, included: 200, overage: 0.10 },
+    myfax: { label: 'MyFax Home Office', monthly: 12, included: 200, overage: 0.10 },
+    efax: { label: 'eFax Personal', monthly: 18.99, included: 200, overage: 0.10 }
+  };
+
+  function money(n) {
+    var rounded = Math.round(n * 100) / 100;
+    var opts = rounded % 1 === 0 ? { maximumFractionDigits: 0 } : { minimumFractionDigits: 2, maximumFractionDigits: 2 };
+    return '$' + rounded.toLocaleString('en-US', opts);
+  }
+  function num(el, min) {
+    var v = parseFloat(el.value);
+    return isFinite(v) && v >= min ? v : min;
+  }
+
+  function initCalculator() {
+    var form = document.getElementById('calc-form');
+    if (!form) return;
+    var $ = function (id) { return document.getElementById(id); };
+    var pages = $('calc-pages'), range = $('calc-pages-range'), numbers = $('calc-numbers'),
+        carrier = $('calc-carrier'), compare = $('calc-compare'), current = $('calc-current'),
+        currentField = $('calc-current-field');
+
+    function update() {
+      var p = Math.max(1, Math.round(num(pages, 1)));
+      var n = Math.max(1, Math.round(num(numbers, 1)));
+      var c = num(carrier, 0);
+      var blocks = Math.max(1, Math.ceil(p / BLOCK_PAGES));
+      var service = blocks * BLOCK_PRICE;
+      var total = service + c;
+
+      var other, otherLabel;
+      if (compare.value === 'current') {
+        other = num(current, 0);
+        otherLabel = 'Your current monthly bill';
+      } else {
+        var b = BUNDLED[compare.value];
+        var extra = Math.max(0, p - n * b.included);
+        other = n * b.monthly + extra * b.overage;
+        otherLabel = b.label + ' (estimate: ' + n.toLocaleString('en-US') + ' × ' + money(b.monthly) + ' + ' + extra.toLocaleString('en-US') + ' extra pages × $0.10)';
+      }
+      currentField.hidden = compare.value !== 'current';
+
+      $('calc-blocks').textContent = blocks.toLocaleString('en-US') + ' block' + (blocks !== 1 ? 's' : '');
+      $('calc-capacity').textContent = '(' + (blocks * BLOCK_PAGES).toLocaleString('en-US') + ' pages/mo)';
+      $('calc-fixifax').textContent = money(service);
+      $('calc-carrier-out').textContent = money(c);
+      $('calc-total').textContent = money(total);
+      $('calc-compare-label').textContent = otherLabel;
+      $('calc-compare-out').textContent = money(other);
+      var diff = other - total;
+      var verdict = $('calc-verdict');
+      verdict.classList.toggle('is-saving', diff > 0.004);
+      verdict.classList.toggle('is-cost', diff < -0.004);
+      verdict.textContent = diff > 0.004 ? 'Estimated saving: ' + money(diff) + ' per month (' + money(diff * 12) + ' a year)'
+        : diff < -0.004 ? 'At this volume FixiFax costs ' + money(-diff) + ' more per month'
+        : 'About the same monthly cost';
+      $('calc-custom').hidden = p <= 500000;
+    }
+
+    range.addEventListener('input', function () { pages.value = range.value; update(); });
+    pages.addEventListener('input', function () {
+      var v = Math.round(num(pages, 1));
+      range.value = String(Math.min(Math.max(v, 1000), 1000000));
+      update();
+    });
+    [numbers, carrier, compare, current].forEach(function (el) {
+      el.addEventListener('input', update);
+      el.addEventListener('change', update);
+    });
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+    update();
+  }
+
+  /* Copy-to-clipboard buttons (e.g. the sales email on the contact page) */
+  function initCopyButtons() {
+    Array.prototype.slice.call(document.querySelectorAll('[data-copy]')).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = btn.getAttribute('data-copy');
+        var status = btn.parentElement.parentElement.querySelector('.copy-status');
+        var done = function (ok) {
+          if (status) status.textContent = ok ? 'Copied ' + text + ' to your clipboard.' : 'Select and copy: ' + text;
+          btn.textContent = ok ? 'Copied' : 'Copy';
+          setTimeout(function () { btn.textContent = 'Copy'; }, 2500);
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text; ta.setAttribute('readonly', ''); ta.className = 'visually-hidden';
+          document.body.appendChild(ta); ta.select();
+          var ok = false;
+          try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          done(ok);
+        }
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------
      Wide tables: fade the right edge while there is more to scroll to
      ------------------------------------------------------------------ */
   function initTableScroll() {
@@ -229,6 +338,8 @@
     initMobileNav();
     initHeader();
     initTableScroll();
+    initCalculator();
+    initCopyButtons();
     initReveal();
     requestAnimationFrame(function () { document.body.classList.add('is-loaded'); });
   }

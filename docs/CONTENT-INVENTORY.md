@@ -1,11 +1,22 @@
 # FixiFax — content inventory
 
-Built from the original FixiFax HTML supplied on 11 Dec 2026, which is the source of truth for all wording, figures and links.
-The same list is stored as `tests/content-inventory.json`; `tests/check_site.py` fails if any item is missing from the live page, appears fewer times than in the original, or sits in a different section.
+Built from the original FixiFax HTML supplied on 11 Dec 2026 (the source of truth for wording, figures and links).
+The same list is stored as `tests/content-inventory.json`; `tests/check_site.py` fails if any item is missing from the home page, appears fewer times than in the original, or sits in a different section.
 
 Page title (unchanged): **FixiFax — White-Label Internet Fax, Bring Your Own VoIP Carrier**
 
 **181 text items** · **27 links/buttons** · **9 decorative glyphs**
+
+## Approved wording fixes (11 Dec 2026)
+
+| Before | After |
+|---|---|
+| 10,000 pages fax pages/mo (1 block) | 10,000 fax pages/mo (1 block) |
+| 50,000 pages fax pages/mo (5 blocks) | 50,000 fax pages/mo (5 blocks) |
+| 200,000 pages fax pages/mo (20 blocks) | 200,000 fax pages/mo (20 blocks) |
+| Custom/mo | Custom |
+| Custom volume fax pages/mo (custom block) | Custom fax page volume (custom blocks) |
+| Published retail pricing (as researched). All competitors below bundle phone numbers and telemetry into the price — we do not. | Published retail pricing (as researched). All competitors below bundle phone numbers and telephony into the price — we do not. |
 
 ## Header / navigation — 8 items
 
@@ -64,7 +75,7 @@ Page title (unchanged): **FixiFax — White-Label Internet Fax, Bring Your Own V
 - Low-volume teams
 - $150/mo
 - 1 block (10,000 pages)
-- 10,000 pages fax pages/mo (1 block)
+- 10,000 fax pages/mo (1 block)
 - No per-page overage — buy whole blocks ×4
 - Webhook PDF delivery ×4
 - API access ×4
@@ -76,17 +87,17 @@ Page title (unchanged): **FixiFax — White-Label Internet Fax, Bring Your Own V
 - Growing businesses
 - $750/mo
 - 5 blocks (50,000 pages)
-- 50,000 pages fax pages/mo (5 blocks)
+- 50,000 fax pages/mo (5 blocks)
 - Business
 - High-volume ops
 - $3,000/mo
 - 20 blocks (200,000 pages)
-- 200,000 pages fax pages/mo (20 blocks)
+- 200,000 fax pages/mo (20 blocks)
 - Enterprise
 - Custom blocks & SLA
-- Custom/mo
+- Custom
 - Custom blocks
-- Custom volume fax pages/mo (custom block)
+- Custom fax page volume (custom blocks)
 - HIPAA / BAA
 - Contact Sales
 - Block-based pricing
@@ -117,7 +128,7 @@ Page title (unchanged): **FixiFax — White-Label Internet Fax, Bring Your Own V
 
 - Market comparison
 - How we compare to top internet fax providers
-- Published retail pricing (as researched). All competitors below bundle phone numbers and telemetry into the price — we do not.
+- Published retail pricing (as researched). All competitors below bundle phone numbers and telephony into the price — we do not.
 - Provider
 - Entry Plan
 - Pages Included
@@ -220,33 +231,35 @@ Page title (unchanged): **FixiFax — White-Label Internet Fax, Bring Your Own V
 | header | Pricing | `#pricing` | `#pricing` |
 | header | Providers | `#comparison` | `#comparison` |
 | header | FAQ | `#faq` | `#faq` |
-| header | Get Started | `#contact` | `#contact` |
-| header | Contact Sales | `#contact` | `mailto:sales@ixitek.com` |
+| header | Get Started | `#contact` | `/contact/?topic=trial` |
+| header | Contact Sales | `#contact` | `/contact/` |
 | hero | View Pricing | `#pricing` | `#pricing` |
 | hero | How It Works | `#how-it-works` | `#how-it-works` |
-| pricing | Select Plan | `JavaScript onclick → mailto (old address)` | `mailto:sales@ixitek.com` |
-| pricing | Select Plan | `JavaScript onclick → mailto (old address)` | `mailto:sales@ixitek.com` |
-| pricing | Select Plan | `JavaScript onclick → mailto (old address)` | `mailto:sales@ixitek.com` |
-| pricing | Contact Sales | `JavaScript onclick → mailto (old address)` | `mailto:sales@ixitek.com` |
-| pricing | Contact Sales | `mailto:(old address)` | `mailto:sales@ixitek.com` |
-| contact | Contact Sales | `mailto:(old address)` | `mailto:sales@ixitek.com` |
+| pricing | Select Plan | `JavaScript onclick → mailto (old address)` | `/contact/?plan=starter` |
+| pricing | Select Plan | `JavaScript onclick → mailto (old address)` | `/contact/?plan=professional` |
+| pricing | Select Plan | `JavaScript onclick → mailto (old address)` | `/contact/?plan=business` |
+| pricing | Contact Sales | `JavaScript onclick → mailto (old address)` | `/contact/?plan=enterprise` |
+| pricing | Contact Sales | `mailto:(old address)` | `/contact/?topic=custom-volume` |
+| contact | Contact Sales | `mailto:(old address)` | `/contact/` |
 | contact | View Pricing | `#pricing` | `#pricing` |
 | footer | How It Works | `#how-it-works` | `#how-it-works` |
 | footer | Pricing | `#pricing` | `#pricing` |
 | footer | Providers | `#comparison` | `#comparison` |
-| footer | Savings Calculator | `#pricing` | `#pricing` |
+| footer | Savings Calculator | `#pricing` | `#savings-calculator` |
 | footer | FAQ | `#faq` | `#faq` |
-| footer | Terms of Service | `#` | shown as text until the page exists |
-| footer | Privacy Policy | `#` | shown as text until the page exists |
-| footer | Contact Sales | `#` | `mailto:sales@ixitek.com` |
-| footer | Webhook API | `#` | shown as text until the page exists |
-| footer | CRM Connectors | `#` | shown as text until the page exists |
-| footer | Spreadsheet Import | `#` | shown as text until the page exists |
-| footer | Status Page | `#` | shown as text until the page exists |
+| footer | Terms of Service | `#` | `/terms/` |
+| footer | Privacy Policy | `#` | `/privacy/` |
+| footer | Contact Sales | `#` | `/contact/` |
+| footer | Webhook API | `#` | `/integrations/webhook-api/` |
+| footer | CRM Connectors | `#` | `/integrations/crm-connectors/` |
+| footer | Spreadsheet Import | `#` | `/integrations/spreadsheet-import/` |
+| footer | Status Page | `#` | `/status/` |
+
+Every contact action now opens the Contact Sales form (`/contact/`), which delivers to sales@ixitek.com; the address is also shown on that page and in the footer.
 
 ## Decorative glyphs (presentation only)
 
-- Hero chip bullets `●` → small CSS status dots (the chip wording is unchanged).
-- Benefit card emoji 📞 💸 🔗 📤 → matching line icons (phone, money, link, outbox).
-- FAQ `▼` toggle glyph → chevron icon that rotates when open.
-- Pricing feature marks ✓ / ✗ are kept as-is.
+- Hero chip bullets `●` → small CSS status dots (wording unchanged).
+- Benefit card emoji 📞 💸 🔗 📤 → matching line icons.
+- FAQ `▼` → chevron icon that rotates when open.
+- Pricing ✓ / ✗ marks kept.

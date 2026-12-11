@@ -1,0 +1,32 @@
+<!--meta {"title": "Status — FixiFax", "description": "Current status of the FixiFax fax service: inbound fax reception, PDF conversion, webhook delivery, outbound faxing, API and website.", "path": "/status/", "out": "status/index.html", "scripts": ["status.js"]} -->
+<section class="page-hero" aria-labelledby="status-title">
+  <div class="container page-hero-inner">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Status</span></nav>
+    <span class="kicker"><span class="kicker-dot" aria-hidden="true"></span>System status</span>
+    <h1 id="status-title">FixiFax status</h1>
+    <p class="page-lead">Current state of each part of the service, published by the FixiFax operations team.</p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container narrow-wide">
+    <div class="status-banner" id="status-banner" data-state="loading">
+      <span class="status-dot" aria-hidden="true"></span>
+      <div>
+        <p class="status-headline" id="status-headline">Loading current status…</p>
+        <p class="status-updated" id="status-updated"></p>
+      </div>
+    </div>
+    <noscript><p class="callout">Turn on JavaScript to see the live status, or open the <a href="/status/status.json">status data</a> directly.</p></noscript>
+
+    <h2 class="block-title">Components</h2>
+    <ul class="status-list" id="status-list" aria-live="polite"></ul>
+
+    <h2 class="block-title">Incidents</h2>
+    <div id="status-incidents" class="incident-list"></div>
+
+    <div class="callout">
+      Seeing a problem that isn’t listed here? <a href="/contact/?topic=technical">Tell us</a> or email <a href="mailto:sales@ixitek.com">sales@ixitek.com</a>.
+    </div>
+  </div>
+</section>

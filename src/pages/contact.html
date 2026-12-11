@@ -1,0 +1,136 @@
+<!--meta {"title": "Contact Sales — FixiFax", "description": "Talk to the FixiFax team about white-label internet fax, a 14-day trial, plans, custom volume or an Enterprise BAA.", "path": "/contact/", "out": "contact/index.html", "scripts": ["contact.js"]} -->
+<section class="page-hero" aria-labelledby="contact-title">
+  <div class="container page-hero-inner">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Contact Sales</span></nav>
+    <span class="kicker"><span class="kicker-dot" aria-hidden="true"></span>Contact sales</span>
+    <h1 id="contact-title">Talk to the FixiFax team</h1>
+    <p class="page-lead">Tell us about your carrier, your fax volume and what you need. Our sales team replies by email.</p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container contact-grid">
+    <div class="form-card">
+      <form class="contact-form" id="contact-form" action="/api/contact.php" method="post" novalidate>
+        <div class="form-status" id="form-status" role="alert" hidden></div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="cf-name">Full name <span class="req" aria-hidden="true">*</span></label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="cf-name-error">
+            <p class="field-error" id="cf-name-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="cf-email">Work email <span class="req" aria-hidden="true">*</span></label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="cf-email-error">
+            <p class="field-error" id="cf-email-error" hidden></p>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="cf-company">Company <span class="req" aria-hidden="true">*</span></label>
+            <input id="cf-company" name="company" type="text" autocomplete="organization" required maxlength="160" aria-describedby="cf-company-error">
+            <p class="field-error" id="cf-company-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="cf-phone">Phone <span class="optional">(optional)</span></label>
+            <input id="cf-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" aria-describedby="cf-phone-error">
+            <p class="field-error" id="cf-phone-error" hidden></p>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="cf-topic">How can we help? <span class="req" aria-hidden="true">*</span></label>
+            <select id="cf-topic" name="topic" required aria-describedby="cf-topic-error">
+              <option value="">Choose one…</option>
+              <option value="trial">Start the 14-day trial</option>
+              <option value="plan">Choose a plan</option>
+              <option value="enterprise">Enterprise plan / HIPAA BAA</option>
+              <option value="custom-volume">Custom volume (more than 500,000 pages)</option>
+              <option value="technical">Technical or integration question</option>
+              <option value="other">Something else</option>
+            </select>
+            <p class="field-error" id="cf-topic-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="cf-plan">Plan of interest <span class="optional">(optional)</span></label>
+            <select id="cf-plan" name="plan">
+              <option value="">Not sure yet</option>
+              <option value="starter">Starter — $150/mo</option>
+              <option value="professional">Professional — $750/mo</option>
+              <option value="business">Business — $3,000/mo</option>
+              <option value="enterprise">Enterprise — custom</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="cf-pages">Expected fax pages per month <span class="optional">(optional)</span></label>
+            <input id="cf-pages" name="pages" type="number" inputmode="numeric" min="0" max="100000000" step="1" aria-describedby="cf-pages-error">
+            <p class="field-error" id="cf-pages-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="cf-carrier">Your VoIP carrier <span class="optional">(optional)</span></label>
+            <input id="cf-carrier" name="carrier" type="text" maxlength="120">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="cf-message">Message <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="cf-message" name="message" rows="6" required minlength="10" maxlength="5000" aria-describedby="cf-message-error"></textarea>
+          <p class="field-error" id="cf-message-error" hidden></p>
+        </div>
+
+        <div class="hp-field" aria-hidden="true">
+          <label for="cf-website">Leave this field empty</label>
+          <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <input type="hidden" name="started" id="cf-started" value="">
+        <input type="hidden" name="source" id="cf-source" value="">
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-lg" id="cf-submit">Send enquiry <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <p class="form-note">We use these details only to reply to your enquiry. See our <a href="/privacy/">Privacy Policy</a>.</p>
+        </div>
+      </form>
+
+      <div class="form-success" id="form-success" hidden tabindex="-1">
+        <span class="success-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg></span>
+        <h2>Thank you — your enquiry has been sent</h2>
+        <p>Our sales team will reply to <strong id="success-email">your email address</strong>. Your reference is <strong id="success-ref">—</strong>.</p>
+        <div class="success-actions">
+          <a href="/" class="btn btn-secondary">Back to FixiFax</a>
+          <a href="/integrations/webhook-api/" class="btn btn-secondary">Read the Webhook API guide</a>
+        </div>
+      </div>
+    </div>
+
+    <aside class="contact-aside">
+      <div class="aside-card">
+        <h2>Prefer email?</h2>
+        <p>Write to us directly at</p>
+        <div class="email-row">
+          <a href="mailto:sales@ixitek.com" class="email-link">sales@ixitek.com</a>
+          <button type="button" class="btn btn-secondary btn-sm copy-email" data-copy="sales@ixitek.com">Copy</button>
+        </div>
+        <p class="copy-status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="aside-card">
+        <h2>Free trial</h2>
+        <p>We offer a 14-day trial with up to 300 pages so you can validate the webhook flow and outbound routing with your carrier.</p>
+      </div>
+      <div class="aside-card">
+        <h2>HIPAA &amp; BAA</h2>
+        <p>A signed Business Associate Agreement (BAA) is available on the Enterprise plan.</p>
+      </div>
+      <div class="aside-card">
+        <h2>Our offices</h2>
+        <p class="office"><strong>India headquarters</strong><br>Ixitek Solutions LLP<br>No 59 &amp; 60, GF-001, 4th Main, 7th Cross,<br>Devagiri Petals, PP Layout, Bangalore – 560061</p>
+        <p class="office"><strong>US office</strong><br>Ixitek Solutions LLC<br>1401 21st Street, Sacramento, CA 95811, USA</p>
+      </div>
+    </aside>
+  </div>
+</section>

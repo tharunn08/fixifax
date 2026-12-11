@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="https://fixifax.com{{path}}">
+<meta name="robots" content="{{robots}}">
+<meta name="theme-color" content="#1d54c9">
+<meta name="color-scheme" content="light">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FixiFax">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="https://fixifax.com{{path}}">
+<meta property="og:image" content="https://fixifax.com/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/styles.css?v={{version}}">
+<script src="/assets/js/boot.js?v={{version}}"></script>
+<script src="/assets/js/main.js?v={{version}}" defer></script>
+{{scripts}}{{head_extra}}</head>
+<body class="{{body_class}}">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+{{header}}
+
+<main id="main">
+{{content}}
+</main>
+
+{{footer}}
+
+</body>
+</html>

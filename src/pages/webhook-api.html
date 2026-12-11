@@ -1,0 +1,152 @@
+<!--meta {"title": "Webhook API — FixiFax", "description": "How FixiFax delivers every received fax as a PDF to your HTTPS endpoint, with example receivers in Node.js, PHP and Python.", "path": "/integrations/webhook-api/", "out": "integrations/webhook-api/index.html", "scripts": ["docs.js"]} -->
+<section class="page-hero" aria-labelledby="webhook-title">
+  <div class="container page-hero-inner">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/integrations/">Integrations</a><span aria-hidden="true">/</span><span aria-current="page">Webhook API</span></nav>
+    <span class="kicker"><span class="kicker-dot" aria-hidden="true"></span>Integrations</span>
+    <h1 id="webhook-title">Webhook API</h1>
+    <p class="page-lead">Every received fax is converted to PDF and POSTed to the HTTPS URL you set for that number. Your endpoint stores it and replies 200 OK.</p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container doc-layout">
+    <nav class="doc-toc" aria-label="On this page">
+      <p class="doc-toc-title">On this page</p>
+      <ol>
+        <li><a href="#flow">How delivery works</a></li>
+        <li><a href="#endpoint">Endpoint requirements</a></li>
+        <li><a href="#request">What your endpoint receives</a></li>
+        <li><a href="#examples">Example receivers</a></li>
+        <li><a href="#security">Security checklist</a></li>
+        <li><a href="#outbound">Outbound faxes</a></li>
+        <li><a href="#testing">Testing</a></li>
+      </ol>
+    </nav>
+
+    <article class="prose">
+      <h2 id="flow">How delivery works</h2>
+      <ol class="flow-list">
+        <li><strong>Your carrier forwards the call.</strong> Calls to your fax numbers (DIDs) are routed from your carrier account to the FixiFax fax server endpoints.</li>
+        <li><strong>We receive the fax.</strong> We answer using T.38/IP fax and demodulate the signal.</li>
+        <li><strong>We convert it to PDF.</strong> Inbound faxes are always delivered as PDF.</li>
+        <li><strong>We POST it to your URL.</strong> The PDF is sent by HTTPS POST to the URL listed for that number in your <a href="/integrations/spreadsheet-import/">number → URL map</a>.</li>
+        <li><strong>You confirm.</strong> Your endpoint replies <code>200 OK</code> and the delivery is recorded as confirmed.</li>
+      </ol>
+      <div class="callout">
+        <strong>One URL per number.</strong> Because each fax number has its own URL, you can route faxes by department, customer or workflow simply by giving numbers different URLs.
+      </div>
+
+      <h2 id="endpoint">Endpoint requirements</h2>
+      <ul>
+        <li>A public <strong>HTTPS</strong> URL with a valid certificate. Faxes are delivered over TLS 1.2 or later.</li>
+        <li>Accepts <code>POST</code> requests carrying a PDF document.</li>
+        <li>Stores the PDF <em>before</em> replying, then returns a <code>2xx</code> status (normally <code>200 OK</code>) quickly. Do heavy work — OCR, CRM updates, notifications — after replying or in a background job.</li>
+        <li>Returns a non-2xx status only when it could not accept the fax.</li>
+      </ul>
+
+      <h2 id="request">What your endpoint receives</h2>
+      <p>Each request contains one received fax as a PDF document. The exact request layout for your account — the PDF as the raw request body or as a file in a <code>multipart/form-data</code> upload, plus any accompanying fields — is confirmed with you during onboarding. The examples below accept both layouts, so you can deploy them before onboarding is finished.</p>
+
+      <h2 id="examples">Example receivers</h2>
+      <div class="code-tabs" data-tabs>
+        <div class="tab-list" role="tablist" aria-label="Example language">
+          <button type="button" role="tab" id="tab-node" aria-controls="panel-node" aria-selected="true">Node.js</button>
+          <button type="button" role="tab" id="tab-php" aria-controls="panel-php" aria-selected="false" tabindex="-1">PHP</button>
+          <button type="button" role="tab" id="tab-python" aria-controls="panel-python" aria-selected="false" tabindex="-1">Python</button>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="panel-node" aria-labelledby="tab-node">
+          <div class="code-block"><button type="button" class="copy-code">Copy</button><pre tabindex="0"><code>// npm install express multer
+import express from 'express';
+import multer from 'multer';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { randomUUID, timingSafeEqual } from 'node:crypto';
+
+const app = express();
+const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 50 * 1024 * 1024 } });
+const TOKEN = process.env.FAX_WEBHOOK_TOKEN; // long random string, part of the URL you give FixiFax
+
+const sameToken = (a = '') =&gt; a.length === TOKEN.length &amp;&amp; timingSafeEqual(Buffer.from(a), Buffer.from(TOKEN));
+
+app.post('/fax/inbound/:token',
+  express.raw({ type: 'application/pdf', limit: '50mb' }),
+  upload.any(),
+  async (req, res) =&gt; {
+    if (!sameToken(req.params.token)) return res.sendStatus(404);
+    const pdf = Buffer.isBuffer(req.body) &amp;&amp; req.body.length ? req.body : req.files?.[0]?.buffer;
+    if (!pdf || pdf.subarray(0, 4).toString() !== '%PDF') return res.status(400).send('Expected a PDF');
+    await mkdir('fax-inbox', { recursive: true });
+    await writeFile(`fax-inbox/${randomUUID()}.pdf`, pdf); // store first…
+    res.sendStatus(200);                                    // …then confirm
+  });
+
+app.listen(3000);</code></pre></div>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="panel-php" aria-labelledby="tab-php" hidden>
+          <div class="code-block"><button type="button" class="copy-code">Copy</button><pre tabindex="0"><code>&lt;?php
+// fax-inbound.php — URL: https://your-app.example/fax-inbound.php?token=YOUR_TOKEN
+$expected = getenv('FAX_WEBHOOK_TOKEN');
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !$expected || !hash_equals($expected, $_GET['token'] ?? '')) {
+    http_response_code(404);
+    exit;
+}
+
+$pdf = !empty($_FILES)
+    ? file_get_contents(reset($_FILES)['tmp_name'])   // multipart upload
+    : file_get_contents('php://input');               // raw PDF body
+
+if (!is_string($pdf) || strncmp($pdf, '%PDF', 4) !== 0) {
+    http_response_code(400);
+    exit('Expected a PDF');
+}
+
+$dir = __DIR__ . '/../fax-inbox';                       // outside the public web folder
+if (!is_dir($dir)) mkdir($dir, 0700, true);
+file_put_contents($dir . '/' . bin2hex(random_bytes(8)) . '.pdf', $pdf); // store first…
+http_response_code(200);                                                 // …then confirm</code></pre></div>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="panel-python" aria-labelledby="tab-python" hidden>
+          <div class="code-block"><button type="button" class="copy-code">Copy</button><pre tabindex="0"><code># pip install flask
+import os
+import secrets
+from flask import Flask, abort, request
+
+app = Flask(__name__)
+TOKEN = os.environ["FAX_WEBHOOK_TOKEN"]
+
+
+@app.post("/fax/inbound/&lt;token&gt;")
+def inbound_fax(token):
+    if not secrets.compare_digest(token, TOKEN):
+        abort(404)
+    upload = next(iter(request.files.values()), None)
+    pdf = upload.read() if upload else request.get_data()
+    if not pdf.startswith(b"%PDF"):
+        abort(400, "Expected a PDF")
+    os.makedirs("fax-inbox", exist_ok=True)
+    with open(f"fax-inbox/{secrets.token_hex(8)}.pdf", "wb") as f:  # store first…
+        f.write(pdf)
+    return "", 200                                                    # …then confirm</code></pre></div>
+        </div>
+      </div>
+
+      <h2 id="security">Security checklist</h2>
+      <ul class="checklist">
+        <li>Use HTTPS only, with a certificate from a public certificate authority.</li>
+        <li>Put a long random token in each URL (as in the examples) and reject requests without it.</li>
+        <li>Check that the body starts with <code>%PDF</code> and limit the upload size.</li>
+        <li>Save faxes outside your public web folder and restrict who can open them.</li>
+        <li>Faxes can contain health or personal data. If you handle protected health information, sign a BAA with us first — it is available on the Enterprise plan.</li>
+      </ul>
+
+      <h2 id="outbound">Outbound faxes</h2>
+      <p>We place outbound faxes through your carrier account using your trunk; your carrier bills the usage. Outbound accepts PDF and common document formats; we rasterize and transmit via your carrier's fax-capable trunk. API access is included on every plan — <a href="/contact/?topic=technical">contact us</a> for API credentials and the outbound reference for your account.</p>
+
+      <h2 id="testing">Testing</h2>
+      <p>Start with the 14-day trial (up to 300 pages): map one number to your endpoint, send a test fax to it, and check that the PDF arrives and your endpoint answers <code>200 OK</code>.</p>
+      <div class="doc-cta">
+        <a href="/contact/?topic=trial" class="btn btn-primary">Start the 14-day trial</a>
+        <a href="/integrations/spreadsheet-import/" class="btn btn-secondary">Prepare your number → URL map</a>
+      </div>
+    </article>
+  </div>
+</section>

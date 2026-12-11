@@ -1,0 +1,71 @@
+<!--meta {"title": "Spreadsheet Import — FixiFax", "description": "Prepare and check the spreadsheet that maps each FixiFax fax number to the HTTPS URL where received faxes are delivered.", "path": "/integrations/spreadsheet-import/", "out": "integrations/spreadsheet-import/index.html", "scripts": ["spreadsheet.js"]} -->
+<section class="page-hero" aria-labelledby="sheet-title">
+  <div class="container page-hero-inner">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/integrations/">Integrations</a><span aria-hidden="true">/</span><span aria-current="page">Spreadsheet Import</span></nav>
+    <span class="kicker"><span class="kicker-dot" aria-hidden="true"></span>Integrations</span>
+    <h1 id="sheet-title">Spreadsheet Import</h1>
+    <p class="page-lead">Upload a spreadsheet listing each fax telephone number and the HTTPS URL where we POST the received fax as a PDF file. One row per number.</p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="steps-inline">
+      <div class="inline-step"><span class="option-num">1</span><div><h2>Download the template</h2><p>Two columns: <code>fax_number</code> and <code>webhook_url</code>.</p><a class="btn btn-secondary btn-sm" href="/integrations/spreadsheet-import/fixifax-number-map-template.csv" download>Download CSV template</a></div></div>
+      <div class="inline-step"><span class="option-num">2</span><div><h2>Fill in one row per number</h2><p>Use international format for numbers (for example <code>+15550102020</code>) and an <code>https://</code> URL for each.</p></div></div>
+      <div class="inline-step"><span class="option-num">3</span><div><h2>Check it below, then send it</h2><p>Fix any errors, download the checked file and email it to <a href="mailto:sales@ixitek.com">sales@ixitek.com</a> for your account.</p></div></div>
+    </div>
+
+    <div class="tool-card" id="sheet-tool">
+      <div class="tool-head">
+        <h2>Check your number → URL map</h2>
+        <p>Your file is checked in your browser — it is not uploaded anywhere.</p>
+      </div>
+      <div class="tool-inputs">
+        <div class="field">
+          <label for="sheet-file">Choose a CSV file</label>
+          <input type="file" id="sheet-file" accept=".csv,text/csv">
+          <p class="field-help">Using Excel or Google Sheets? Save or download the sheet as “CSV” first.</p>
+        </div>
+        <div class="field">
+          <label for="sheet-text">…or paste rows here</label>
+          <textarea id="sheet-text" rows="6" spellcheck="false" placeholder="fax_number,webhook_url&#10;+15550102020,https://api.yourapp.com/fax/inbound/billing"></textarea>
+        </div>
+        <div class="tool-actions">
+          <button type="button" class="btn btn-primary" id="sheet-check">Check rows</button>
+          <button type="button" class="btn btn-secondary" id="sheet-sample">Load an example</button>
+        </div>
+      </div>
+      <div class="tool-results" id="sheet-results" hidden aria-live="polite">
+        <div class="result-summary" id="sheet-summary"></div>
+        <div class="table-scroll" tabindex="0">
+          <table class="data-table sheet-table" aria-label="Checked rows">
+            <thead><tr><th scope="col">Row</th><th scope="col">Fax number</th><th scope="col">Webhook URL</th><th scope="col">Result</th></tr></thead>
+            <tbody id="sheet-rows"></tbody>
+          </table>
+        </div>
+        <div class="tool-actions">
+          <button type="button" class="btn btn-primary" id="sheet-download" disabled>Download checked CSV</button>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="block-title">Format rules</h2>
+    <div class="table-card">
+      <div class="table-scroll" tabindex="0">
+        <table class="data-table" aria-label="Spreadsheet format rules">
+          <thead><tr><th scope="col">Column</th><th scope="col">What to enter</th><th scope="col">Example</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>fax_number</code></th><td>A fax number (DID) you hold with your carrier, in international format: <code>+</code>, country code, number. Spaces, dashes and brackets are removed automatically. Each number once only.</td><td><code>+1 (555) 010-2020</code> → <code>+15550102020</code></td></tr>
+            <tr><th scope="row"><code>webhook_url</code></th><td>The HTTPS URL that receives that number’s faxes as PDFs. Must start with <code>https://</code>; must not contain a username or password.</td><td><code>https://api.yourapp.com/fax/inbound/billing</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="doc-cta">
+      <a href="/integrations/webhook-api/" class="btn btn-primary">Build the receiving endpoint</a>
+      <a href="/contact/?topic=technical" class="btn btn-secondary">Ask a question</a>
+    </div>
+  </div>
+</section>

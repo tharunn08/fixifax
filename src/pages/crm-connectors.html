@@ -1,0 +1,66 @@
+<!--meta {"title": "CRM Connectors — FixiFax", "description": "Get received faxes into Salesforce, HubSpot, Zoho CRM, Microsoft Dynamics 365 or any CRM with an API, using the FixiFax webhook.", "path": "/integrations/crm-connectors/", "out": "integrations/crm-connectors/index.html"} -->
+<section class="page-hero" aria-labelledby="crm-title">
+  <div class="container page-hero-inner">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/integrations/">Integrations</a><span aria-hidden="true">/</span><span aria-current="page">CRM Connectors</span></nav>
+    <span class="kicker"><span class="kicker-dot" aria-hidden="true"></span>Integrations</span>
+    <h1 id="crm-title">CRM Connectors</h1>
+    <p class="page-lead">FixiFax delivers every received fax to an HTTPS endpoint you choose — so any CRM with an API can receive your faxes as PDF attachments.</p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <h2 class="block-title">Three ways to connect</h2>
+    <div class="option-grid">
+      <div class="option-card">
+        <span class="option-num">1</span>
+        <h3>Your own app</h3>
+        <p>Point the number’s URL at your application. It stores the PDF, replies <code>200 OK</code>, then creates or updates the CRM record through the CRM’s API.</p>
+        <p class="option-best">Best for: full control, custom matching rules, high volume.</p>
+      </div>
+      <div class="option-card">
+        <span class="option-num">2</span>
+        <h3>An automation platform</h3>
+        <p>Point the URL at an incoming-webhook trigger in a platform such as Zapier, Make or Microsoft Power Automate, then add a step that files the PDF in your CRM.</p>
+        <p class="option-best">Best for: no-code teams. Check that the trigger accepts PDF files of the size you expect.</p>
+      </div>
+      <div class="option-card">
+        <span class="option-num">3</span>
+        <h3>A connector built for you</h3>
+        <p>Need a ready-made connector for your CRM or line-of-business system? Tell us which one and how you route faxes.</p>
+        <p class="option-best"><a href="/contact/?topic=technical">Talk to us about a connector</a></p>
+      </div>
+    </div>
+
+    <h2 class="block-title">Where the fax goes in popular CRMs</h2>
+    <div class="table-card">
+      <div class="table-scroll" tabindex="0">
+        <table class="data-table crm-table" aria-label="Where to attach a fax PDF in popular CRMs">
+          <thead>
+            <tr><th scope="col">CRM</th><th scope="col">How to store the PDF</th><th scope="col">Typical record</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Salesforce</th><td>Upload a <code>ContentVersion</code> (Files) and link it to the record with <code>ContentDocumentLink</code>, using the REST API.</td><td>Case, Lead, Account</td></tr>
+            <tr><th scope="row">HubSpot</th><td>Upload the file with the Files API, then create a note with the file attached (<code>hs_attachment_ids</code>) and associate it with the record.</td><td>Contact, Company, Ticket</td></tr>
+            <tr><th scope="row">Zoho CRM</th><td>Use the Attachments API to upload the PDF to the record.</td><td>Lead, Contact, Deal</td></tr>
+            <tr><th scope="row">Microsoft Dynamics 365</th><td>Create a note (<code>annotation</code>) with the PDF in <code>documentbody</code>, regarding the record, through the Dataverse Web API.</td><td>Case, Contact, Account</td></tr>
+            <tr><th scope="row">Any other CRM</th><td>Use its file-upload or attachment API, or store the PDF in your document system and save the link on the record.</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h2 class="block-title">Routing tips</h2>
+    <ul class="tip-grid">
+      <li><strong>Route by number.</strong> Give each team, clinic or customer its own fax number and URL — for example <code>…/fax/inbound/billing</code> and <code>…/fax/inbound/referrals</code> — and file each into the right queue.</li>
+      <li><strong>Match the sender.</strong> Use the sending fax number (when provided for your account) to look up an existing contact before creating a new one.</li>
+      <li><strong>Reply fast, process later.</strong> Store the PDF and return <code>200 OK</code> first; do CRM calls in a background job so slow APIs never hold up delivery.</li>
+      <li><strong>Protect health data.</strong> If faxes contain PHI, use a CRM configured for HIPAA and sign a BAA with us (Enterprise plan).</li>
+    </ul>
+
+    <div class="doc-cta">
+      <a href="/integrations/webhook-api/" class="btn btn-primary">Read the Webhook API guide</a>
+      <a href="/contact/?topic=technical" class="btn btn-secondary">Ask an integration question</a>
+    </div>
+  </div>
+</section>
