@@ -874,31 +874,6 @@
   },
   {
    "section": "footer",
-   "text": "Integrations",
-   "count": 1
-  },
-  {
-   "section": "footer",
-   "text": "Webhook API",
-   "count": 1
-  },
-  {
-   "section": "footer",
-   "text": "CRM Connectors",
-   "count": 1
-  },
-  {
-   "section": "footer",
-   "text": "Spreadsheet Import",
-   "count": 1
-  },
-  {
-   "section": "footer",
-   "text": "Status Page",
-   "count": 1
-  },
-  {
-   "section": "footer",
    "text": "© 2026 FixiFax. All rights reserved.",
    "count": 1
   },
@@ -1046,30 +1021,6 @@
    "text": "Contact Sales",
    "original_href": "#",
    "expected_href": "/contact/"
-  },
-  {
-   "section": "footer",
-   "text": "Webhook API",
-   "original_href": "#",
-   "expected_href": "/integrations/webhook-api/"
-  },
-  {
-   "section": "footer",
-   "text": "CRM Connectors",
-   "original_href": "#",
-   "expected_href": "/integrations/crm-connectors/"
-  },
-  {
-   "section": "footer",
-   "text": "Spreadsheet Import",
-   "original_href": "#",
-   "expected_href": "/integrations/spreadsheet-import/"
-  },
-  {
-   "section": "footer",
-   "text": "Status Page",
-   "original_href": "#",
-   "expected_href": "/status/"
   }
  ],
  "decorations": [
@@ -1157,5 +1108,9 @@
    "reason": "copy bug fixed at the owner's request (\"fix all issues and bugs\")"
   }
  ],
- "links_note": "Contact actions open the /contact/ form (delivers to sales@ixitek.com); footer pages built 2026-12-11."
+ "links_note": "Contact actions open the /contact/ form (delivers to sales@ixitek.com); footer pages built 2026-12-11.",
+ "removed_by_owner": {
+  "date": "2026-12-11",
+  "what": "Footer \"Integrations\" column (Webhook API, CRM Connectors, Spreadsheet Import, Status Page) removed at the owner's request"
+ }
 }
