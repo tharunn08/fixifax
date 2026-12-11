@@ -310,6 +310,9 @@ def main():
                         h1 = page.eval_on_selector_all('h1', 'e => e.length')
                         has = page.evaluate("() => !!document.querySelector('.site-header') && !!document.querySelector('footer') && document.title.length > 5")
                         tags = page.eval_on_selector_all('.brand-tag', 'els => els.map(e => e.textContent)')
+                        if w == 1440:
+                            logo = page.evaluate("() => { const a = document.querySelector('.header-actions .ixitek-logo'); const i = a && a.querySelector('img'); return a && i && i.complete && i.naturalWidth > 0 && a.getAttribute('href') === 'https://ixitek.com' && a.previousElementSibling.textContent.trim() === 'Contact Sales'; }")
+                            r.check(logo, f'{path}: Ixitek logo after Contact Sales, links to ixitek.com')
                         r.check(h1 == 1 and has and tags == ['An Ixitek.com Offer'] * 2,
                                 f'{path}: one h1, header, footer, title, "An Ixitek.com Offer" beside both logos')
                 r.check(not overflow, f'{w}px: no horizontal overflow on {len(pages_to_load)} page(s) {overflow or ""}')

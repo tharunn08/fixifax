@@ -137,7 +137,7 @@
       if (!menu.hidden && !menu.contains(e.target) && !toggle.contains(e.target)) close(false);
     });
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 960) close(false);
+      if (window.innerWidth > 1180) close(false);
     });
   }
 

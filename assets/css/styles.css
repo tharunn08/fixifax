@@ -222,7 +222,12 @@ section[id], main { scroll-margin-top: calc(var(--header-h) + 8px); }
 .primary-nav a:hover, .primary-nav a.is-active { color: var(--brand-700); }
 .primary-nav a.is-active::after, .primary-nav a:hover::after { transform: scaleX(1); }
 .primary-nav a:focus-visible { outline-offset: -4px; }
-.header-actions { display: flex; gap: 10px; }
+.header-actions { display: flex; align-items: center; gap: 10px; }
+.ixitek-logo { display: inline-flex; align-items: center; margin-left: 8px; padding-left: 18px; border-left: 1px solid var(--ink-200); border-radius: 0; transition: opacity .2s; }
+.ixitek-logo img { height: 32px; width: auto; }
+.ixitek-logo:hover { opacity: .8; }
+.ixitek-logo-mobile { margin: 20px 0 0; padding: 16px 0 0; border-left: 0; border-top: 1px solid var(--ink-100); width: 100%; justify-content: center; }
+
 
 .nav-toggle {
   display: none; margin-left: auto;
@@ -252,11 +257,12 @@ section[id], main { scroll-margin-top: calc(var(--header-h) + 8px); }
 .js .mobile-menu:not([hidden]) { animation: menu-in .28s var(--ease-out); }
 @keyframes menu-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 
-@media (max-width: 960px) {
+@media (max-width: 1180px) {
   .primary-nav, .header-actions { display: none; }
   .nav-toggle { display: flex; }
 }
-@media (min-width: 961px) { .mobile-menu { display: none !important; } }
+@media (min-width: 1181px) { .mobile-menu { display: none !important; } }
+.primary-nav a { white-space: nowrap; }
 
 /* ---------- Dark bands (hero + CTA) — Ixitek treatment ---------- */
 .dark-band { position: relative; overflow: hidden; background: var(--gradient-band); color: var(--ink-300); isolation: isolate; }

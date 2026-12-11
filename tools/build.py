@@ -17,7 +17,7 @@ import pathlib
 import re
 import sys
 
-VERSION = '1.2.0'  # bump when CSS/JS change so browsers fetch the new files
+VERSION = '1.2.2'  # bump when CSS/JS change so browsers fetch the new files
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / 'src'
 SITE = 'https://fixifax.com'
