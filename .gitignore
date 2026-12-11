@@ -1,0 +1,17 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local tooling output
+__pycache__/
+*.pyc
+node_modules/
+tests/output/
+
+# Never commit secrets or deployment credentials
+.env
+.env.*
+*.pem
+*.key

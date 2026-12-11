@@ -1,0 +1,1122 @@
+{
+ "source": "Original FixiFax HTML supplied 2026-12-11 (Internet-Fax-Service.html)",
+ "title": "FixiFax — White-Label Internet Fax, Bring Your Own VoIP Carrier",
+ "items": [
+  {
+   "section": "pricing",
+   "text": "What we do NOT charge for: fax telephone numbers, toll-free numbers, number porting, long-distance, or carrier minutes. Those remain between you and your VoIP carrier.",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "What we DO charge for: the fax service — receiving faxes as PDFs, webhook delivery, outbound fax placement, API access, and concurrent channels beyond your plan.",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "Billing: $150 per 10,000-page block per month, billed in whole blocks. No per-page overage — you buy the blocks you need.",
+   "count": 1
+  },
+  {
+   "section": "header",
+   "text": "FX",
+   "count": 1
+  },
+  {
+   "section": "header",
+   "text": "FixiFax",
+   "count": 1
+  },
+  {
+   "section": "header",
+   "text": "How It Works",
+   "count": 1
+  },
+  {
+   "section": "header",
+   "text": "Pricing",
+   "count": 1
+  },
+  {
+   "section": "header",
+   "text": "Providers",
+   "count": 1
+  },
+  {
+   "section": "header",
+   "text": "FAQ",
+   "count": 1
+  },
+  {
+   "section": "header",
+   "text": "Get Started",
+   "count": 1
+  },
+  {
+   "section": "header",
+   "text": "Contact Sales",
+   "count": 1
+  },
+  {
+   "section": "hero",
+   "text": "White Label",
+   "count": 1
+  },
+  {
+   "section": "hero",
+   "text": "Bring Your Own Carrier",
+   "count": 1
+  },
+  {
+   "section": "hero",
+   "text": "No Telephony Fees",
+   "count": 1
+  },
+  {
+   "section": "hero",
+   "text": "Inbound → PDF Webhook",
+   "count": 1
+  },
+  {
+   "section": "hero",
+   "text": "Outbound via Your Carrier",
+   "count": 1
+  },
+  {
+   "section": "hero",
+   "text": "Internet Fax, Your Brand. You Keep the Carrier.",
+   "count": 1
+  },
+  {
+   "section": "hero",
+   "text": "A white-label fax infrastructure for businesses that already have a VoIP carrier. You own the fax numbers and the carrier account — we receive faxes as PDFs and POST them to your HTTPS endpoint, and send outbound faxes through your carrier.",
+   "count": 1
+  },
+  {
+   "section": "hero",
+   "text": "View Pricing",
+   "count": 1
+  },
+  {
+   "section": "hero",
+   "text": "How It Works",
+   "count": 1
+  },
+  {
+   "section": "hero",
+   "text": "Inbound fax received: +1 (555) 010-2020",
+   "count": 1
+  },
+  {
+   "section": "hero",
+   "text": "Converted to PDF → POST to https://api.yourapp.com/fax/inbound",
+   "count": 1
+  },
+  {
+   "section": "hero",
+   "text": "Delivery confirmed: 200 OK",
+   "count": 1
+  },
+  {
+   "section": "hero",
+   "text": "Outbound fax queued via your carrier trunk",
+   "count": 1
+  },
+  {
+   "section": "how-it-works",
+   "text": "How it works",
+   "count": 1
+  },
+  {
+   "section": "how-it-works",
+   "text": "Four steps to live faxing",
+   "count": 1
+  },
+  {
+   "section": "how-it-works",
+   "text": "You bring the carrier and the numbers. We handle the fax protocol, PDF conversion, and webhook delivery.",
+   "count": 1
+  },
+  {
+   "section": "how-it-works",
+   "text": "1",
+   "count": 1
+  },
+  {
+   "section": "how-it-works",
+   "text": "Set up your carrier account",
+   "count": 1
+  },
+  {
+   "section": "how-it-works",
+   "text": "You hold an account with your VoIP carrier and purchase your own fax telephone numbers (DIDs). Telephony costs are billed by your carrier — not by us.",
+   "count": 1
+  },
+  {
+   "section": "how-it-works",
+   "text": "2",
+   "count": 1
+  },
+  {
+   "section": "how-it-works",
+   "text": "Route calls to our fax servers",
+   "count": 1
+  },
+  {
+   "section": "how-it-works",
+   "text": "Configure your carrier account to forward all incoming calls to our fax server endpoints. We answer using T.38/IP fax and demodulate the signal.",
+   "count": 1
+  },
+  {
+   "section": "how-it-works",
+   "text": "3",
+   "count": 1
+  },
+  {
+   "section": "how-it-works",
+   "text": "Upload your number → URL map",
+   "count": 1
+  },
+  {
+   "section": "how-it-works",
+   "text": "Upload a spreadsheet listing each fax telephone number and the HTTPS URL where we POST the received fax as a PDF file. One row per number.",
+   "count": 1
+  },
+  {
+   "section": "how-it-works",
+   "text": "4",
+   "count": 1
+  },
+  {
+   "section": "how-it-works",
+   "text": "Send and receive faxes",
+   "count": 1
+  },
+  {
+   "section": "how-it-works",
+   "text": "Inbound faxes arrive as PDFs via HTTPS POST to your endpoint. Outbound faxes are placed through your carrier account and billed by them.",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "Simple, usage-based pricing",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "Pay for the fax service, not the phone line",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "We charge only for the fax service (pages + features). Your telephony and phone numbers stay with your carrier — we never mark them up.",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "Starter",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "Low-volume teams",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "$150/mo",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "1 block (10,000 pages)",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "10,000 pages fax pages/mo (1 block)",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "No per-page overage — buy whole blocks",
+   "count": 4
+  },
+  {
+   "section": "pricing",
+   "text": "Webhook PDF delivery",
+   "count": 4
+  },
+  {
+   "section": "pricing",
+   "text": "API access",
+   "count": 4
+  },
+  {
+   "section": "pricing",
+   "text": "Bring your own carrier",
+   "count": 4
+  },
+  {
+   "section": "pricing",
+   "text": "HIPAA / BAA (Enterprise)",
+   "count": 3
+  },
+  {
+   "section": "pricing",
+   "text": "Select Plan",
+   "count": 3
+  },
+  {
+   "section": "pricing",
+   "text": "Most Popular",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "Professional",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "Growing businesses",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "$750/mo",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "5 blocks (50,000 pages)",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "50,000 pages fax pages/mo (5 blocks)",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "Business",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "High-volume ops",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "$3,000/mo",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "20 blocks (200,000 pages)",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "200,000 pages fax pages/mo (20 blocks)",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "Enterprise",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "Custom blocks & SLA",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "Custom/mo",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "Custom blocks",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "Custom volume fax pages/mo (custom block)",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "HIPAA / BAA",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "Contact Sales",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "Block-based pricing",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "FixiFax sells fax capacity in blocks of 10,000 pages per month. Each block is $150/mo. You purchase whole blocks only — there is no per-page overage charge. Unused pages within a block do not roll over; simply buy the number of blocks that matches your expected volume.",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "Pages per month",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "Blocks",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "Price per month",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "10,000 pages",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "1 block",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "50,000 pages",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "5 blocks",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "100,000 pages",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "10 blocks",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "$1,500/mo",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "200,000 pages",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "20 blocks",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "500,000 pages",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "50 blocks",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "$7,500/mo",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "Custom volume",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "Contact sales",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "White-label advantage",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "Competitors bundle phone numbers and telephony into a single monthly fee. Because you bring your own carrier, you avoid those markups entirely. Your fax numbers are yours — port them in or out at any time, and you only ever pay us for fax pages and features.",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "HIPAA Compliance & BAA",
+   "count": 1
+  },
+  {
+   "section": "pricing",
+   "text": "FixiFax supports HIPAA-compliant faxing. All received faxes are delivered over HTTPS with TLS 1.2+ encryption, stored at rest with AES-256 encryption, and access is logged with full audit trails. A signed Business Associate Agreement (BAA) is available on the Enterprise plan, so healthcare providers, insurers, and their business associates can handle protected health information (PHI) with confidence.",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "Market comparison",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "How we compare to top internet fax providers",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "Published retail pricing (as researched). All competitors below bundle phone numbers and telemetry into the price — we do not.",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "Provider",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "Entry Plan",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "Pages Included",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "Overage Model",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "Phone Number",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "Telephony Cost",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "Best For",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "eFax",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "$18.99/mo (Personal)",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "200/mo",
+   "count": 2
+  },
+  {
+   "section": "comparison",
+   "text": "$0.10",
+   "count": 3
+  },
+  {
+   "section": "comparison",
+   "text": "Included",
+   "count": 5
+  },
+  {
+   "section": "comparison",
+   "text": "Bundled",
+   "count": 5
+  },
+  {
+   "section": "comparison",
+   "text": "Individuals / small biz",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "Fax.Plus",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "$6.99/mo (Basic)",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "Low-volume users",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "MyFax",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "$12/mo (Home Office)",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "100 send + 100 recv",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "Home office",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "MetroFax",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "Low-cost monthly (no activation)",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "Plan-dependent",
+   "count": 3
+  },
+  {
+   "section": "comparison",
+   "text": "Small business",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "RingCentral Fax",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "~$15–30/mo (bundled in phone plan)",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "~$0.07–0.10",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "Unified communications",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "FixiFax (us)",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "$150 per 10k-page block/mo",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "Block-based",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "None (whole blocks)",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "You bring it",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "Your carrier",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "White-label / BYO carrier",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "Your numbers",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "You purchase and own fax DIDs from your carrier. We never hold your numbers hostage.",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "No telephony markup",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "Carrier minutes, long-distance, and number fees stay between you and your carrier.",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "Webhook-first",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "Every received fax POSTs as a PDF to your HTTPS endpoint — easy to integrate into your app.",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "Outbound via your trunk",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "We place outbound faxes using your carrier account; they bill the usage, we bill the service.",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "Why the math favors BYO carrier",
+   "count": 1
+  },
+  {
+   "section": "comparison",
+   "text": "Bundled providers charge you for the phone number and the fax pages in one fee, and mark up overages. With our model, telephony is a separate line item between you and your carrier, so your fax bill scales only with pages and features — not with how many numbers you hold.",
+   "count": 1
+  },
+  {
+   "section": "faq",
+   "text": "Frequently asked questions",
+   "count": 1
+  },
+  {
+   "section": "faq",
+   "text": "Questions & answers",
+   "count": 1
+  },
+  {
+   "section": "faq",
+   "text": "Who pays for the telephone numbers and carrier minutes?",
+   "count": 1
+  },
+  {
+   "section": "faq",
+   "text": "You do — directly to your VoIP carrier. You buy the fax numbers (DIDs) from your carrier and pay their telephony rates. We only invoice you for the fax service (pages, webhook delivery, outbound placement, and features).",
+   "count": 1
+  },
+  {
+   "section": "faq",
+   "text": "How do inbound faxes reach my application?",
+   "count": 1
+  },
+  {
+   "section": "faq",
+   "text": "You upload a spreadsheet mapping each fax number to an HTTPS URL. When a fax arrives, our servers receive it via T.38, convert it to PDF, and POST it to the URL you listed for that number.",
+   "count": 1
+  },
+  {
+   "section": "faq",
+   "text": "Can I send outbound faxes?",
+   "count": 1
+  },
+  {
+   "section": "faq",
+   "text": "Yes. We place outbound faxes through your carrier account using your trunk. Your carrier bills the usage; we bill a per-page service fee for the outbound fax.",
+   "count": 1
+  },
+  {
+   "section": "faq",
+   "text": "Is this white label?",
+   "count": 1
+  },
+  {
+   "section": "faq",
+   "text": "Yes. The service runs under your brand. Your customers see your numbers and your webhook endpoints — not ours.",
+   "count": 1
+  },
+  {
+   "section": "faq",
+   "text": "Do you offer a free trial?",
+   "count": 1
+  },
+  {
+   "section": "faq",
+   "text": "We offer a 14-day trial with up to 300 pages so you can validate the webhook flow and outbound routing with your carrier.",
+   "count": 1
+  },
+  {
+   "section": "faq",
+   "text": "What formats do you support?",
+   "count": 1
+  },
+  {
+   "section": "faq",
+   "text": "Inbound is always delivered as PDF. Outbound accepts PDF and common document formats; we rasterize and transmit via your carrier's fax-capable trunk.",
+   "count": 1
+  },
+  {
+   "section": "contact",
+   "text": "Ready to launch white-label faxing?",
+   "count": 1
+  },
+  {
+   "section": "contact",
+   "text": "Bring your carrier, keep your numbers, and pay only for the fax service. No telephony markups, no bundled numbers you don't need.",
+   "count": 1
+  },
+  {
+   "section": "contact",
+   "text": "Contact Sales",
+   "count": 1
+  },
+  {
+   "section": "contact",
+   "text": "View Pricing",
+   "count": 1
+  },
+  {
+   "section": "footer",
+   "text": "FX",
+   "count": 1
+  },
+  {
+   "section": "footer",
+   "text": "FixiFax",
+   "count": 1
+  },
+  {
+   "section": "footer",
+   "text": "White-label internet fax infrastructure. You bring the VoIP carrier; we handle the fax service.",
+   "count": 1
+  },
+  {
+   "section": "footer",
+   "text": "Product",
+   "count": 1
+  },
+  {
+   "section": "footer",
+   "text": "How It Works",
+   "count": 1
+  },
+  {
+   "section": "footer",
+   "text": "Pricing",
+   "count": 1
+  },
+  {
+   "section": "footer",
+   "text": "Providers",
+   "count": 1
+  },
+  {
+   "section": "footer",
+   "text": "Savings Calculator",
+   "count": 1
+  },
+  {
+   "section": "footer",
+   "text": "Company",
+   "count": 1
+  },
+  {
+   "section": "footer",
+   "text": "FAQ",
+   "count": 1
+  },
+  {
+   "section": "footer",
+   "text": "Terms of Service",
+   "count": 1
+  },
+  {
+   "section": "footer",
+   "text": "Privacy Policy",
+   "count": 1
+  },
+  {
+   "section": "footer",
+   "text": "Contact Sales",
+   "count": 1
+  },
+  {
+   "section": "footer",
+   "text": "Integrations",
+   "count": 1
+  },
+  {
+   "section": "footer",
+   "text": "Webhook API",
+   "count": 1
+  },
+  {
+   "section": "footer",
+   "text": "CRM Connectors",
+   "count": 1
+  },
+  {
+   "section": "footer",
+   "text": "Spreadsheet Import",
+   "count": 1
+  },
+  {
+   "section": "footer",
+   "text": "Status Page",
+   "count": 1
+  },
+  {
+   "section": "footer",
+   "text": "© 2026 FixiFax. All rights reserved.",
+   "count": 1
+  },
+  {
+   "section": "footer",
+   "text": "Pricing shown is illustrative and subject to change. Competitor pricing researched from public websites and may not reflect current offers or regional variations.",
+   "count": 1
+  }
+ ],
+ "links": [
+  {
+   "section": "header",
+   "text": "How It Works",
+   "original_href": "#how-it-works",
+   "expected_href": "#how-it-works"
+  },
+  {
+   "section": "header",
+   "text": "Pricing",
+   "original_href": "#pricing",
+   "expected_href": "#pricing"
+  },
+  {
+   "section": "header",
+   "text": "Providers",
+   "original_href": "#comparison",
+   "expected_href": "#comparison"
+  },
+  {
+   "section": "header",
+   "text": "FAQ",
+   "original_href": "#faq",
+   "expected_href": "#faq"
+  },
+  {
+   "section": "header",
+   "text": "Get Started",
+   "original_href": "#contact",
+   "expected_href": "#contact"
+  },
+  {
+   "section": "header",
+   "text": "Contact Sales",
+   "original_href": "#contact",
+   "expected_href": "mailto:sales@ixitek.com"
+  },
+  {
+   "section": "hero",
+   "text": "View Pricing",
+   "original_href": "#pricing",
+   "expected_href": "#pricing"
+  },
+  {
+   "section": "hero",
+   "text": "How It Works",
+   "original_href": "#how-it-works",
+   "expected_href": "#how-it-works"
+  },
+  {
+   "section": "pricing",
+   "text": "Select Plan",
+   "original_href": "onclick",
+   "expected_href": "mailto:sales@ixitek.com"
+  },
+  {
+   "section": "pricing",
+   "text": "Select Plan",
+   "original_href": "onclick",
+   "expected_href": "mailto:sales@ixitek.com"
+  },
+  {
+   "section": "pricing",
+   "text": "Select Plan",
+   "original_href": "onclick",
+   "expected_href": "mailto:sales@ixitek.com"
+  },
+  {
+   "section": "pricing",
+   "text": "Contact Sales",
+   "original_href": "onclick",
+   "expected_href": "mailto:sales@ixitek.com"
+  },
+  {
+   "section": "pricing",
+   "text": "Contact Sales",
+   "original_href": "mailto:(old address)",
+   "expected_href": "mailto:sales@ixitek.com"
+  },
+  {
+   "section": "contact",
+   "text": "Contact Sales",
+   "original_href": "mailto:(old address)",
+   "expected_href": "mailto:sales@ixitek.com"
+  },
+  {
+   "section": "contact",
+   "text": "View Pricing",
+   "original_href": "#pricing",
+   "expected_href": "#pricing"
+  },
+  {
+   "section": "footer",
+   "text": "How It Works",
+   "original_href": "#how-it-works",
+   "expected_href": "#how-it-works"
+  },
+  {
+   "section": "footer",
+   "text": "Pricing",
+   "original_href": "#pricing",
+   "expected_href": "#pricing"
+  },
+  {
+   "section": "footer",
+   "text": "Providers",
+   "original_href": "#comparison",
+   "expected_href": "#comparison"
+  },
+  {
+   "section": "footer",
+   "text": "Savings Calculator",
+   "original_href": "#pricing",
+   "expected_href": "#pricing"
+  },
+  {
+   "section": "footer",
+   "text": "FAQ",
+   "original_href": "#faq",
+   "expected_href": "#faq"
+  },
+  {
+   "section": "footer",
+   "text": "Terms of Service",
+   "original_href": "#",
+   "expected_href": "pending"
+  },
+  {
+   "section": "footer",
+   "text": "Privacy Policy",
+   "original_href": "#",
+   "expected_href": "pending"
+  },
+  {
+   "section": "footer",
+   "text": "Contact Sales",
+   "original_href": "#",
+   "expected_href": "mailto:sales@ixitek.com"
+  },
+  {
+   "section": "footer",
+   "text": "Webhook API",
+   "original_href": "#",
+   "expected_href": "pending"
+  },
+  {
+   "section": "footer",
+   "text": "CRM Connectors",
+   "original_href": "#",
+   "expected_href": "pending"
+  },
+  {
+   "section": "footer",
+   "text": "Spreadsheet Import",
+   "original_href": "#",
+   "expected_href": "pending"
+  },
+  {
+   "section": "footer",
+   "text": "Status Page",
+   "original_href": "#",
+   "expected_href": "pending"
+  }
+ ],
+ "decorations": [
+  {
+   "section": "hero",
+   "glyph": "●",
+   "note": "chip bullet - replaced by CSS dot"
+  },
+  {
+   "section": "hero",
+   "glyph": "●",
+   "note": "chip bullet - replaced by CSS dot"
+  },
+  {
+   "section": "hero",
+   "glyph": "●",
+   "note": "chip bullet - replaced by CSS dot"
+  },
+  {
+   "section": "hero",
+   "glyph": "●",
+   "note": "chip bullet - replaced by CSS dot"
+  },
+  {
+   "section": "hero",
+   "glyph": "●",
+   "note": "chip bullet - replaced by CSS dot"
+  },
+  {
+   "section": "comparison",
+   "glyph": "📞",
+   "note": "benefit icon (emoji) - replaced by SVG icon"
+  },
+  {
+   "section": "comparison",
+   "glyph": "💸",
+   "note": "benefit icon (emoji) - replaced by SVG icon"
+  },
+  {
+   "section": "comparison",
+   "glyph": "🔗",
+   "note": "benefit icon (emoji) - replaced by SVG icon"
+  },
+  {
+   "section": "comparison",
+   "glyph": "📤",
+   "note": "benefit icon (emoji) - replaced by SVG icon"
+  }
+ ]
+}
