@@ -86,4 +86,29 @@ Also carried over from Ixitek: Plus Jakarta Sans headings, Inter body text, pill
 
 ## 7. Deployment
 
-See section 8 (added after deployment).
+| Item | Status |
+|---|---|
+| Before | fixifax.com was a parked domain (Hostinger parking page). No hosting site, so nothing to back up. |
+| Hosting | Hostinger Business plan 54477466 (same plan as ixitek.com), account u935782097, document root `domains/fixifax.com/public_html` |
+| Deploy method | Hostinger Git deployment: clone of `https://github.com/tharunn08/fixifax.git`, branch `main`, into the document root |
+| DNS | Set by Hostinger when the site was added: `@` ALIAS and `www` CNAME → Hostinger CDN, `ftp` A record added. MX, SPF and DMARC records unchanged. Nameservers unchanged. |
+| SSL | Active — Hostinger lifetime SSL, HTTPS redirect on |
+| CDN | On |
+
+### Live verification (https://fixifax.com, 11 Dec 2026)
+
+| Check | Result |
+|---|---|
+| `http://fixifax.com` → `https://fixifax.com` | Redirects |
+| `https://www.fixifax.com` → `https://fixifax.com` | Redirects |
+| Live `index.html`, `styles.css`, `main.js`, `boot.js` identical to the tested build (SHA-256) | Match |
+| Fonts, favicons, social image, robots, sitemap, manifest, 404 page | All 200 |
+| Unknown URL | Branded 404 page |
+| `README.md`, `docs/`, `tests/`, `.github/`, `.gitignore` | 404 (blocked) · `.git/` 403 |
+| Security headers (CSP, HSTS, nosniff, frame, referrer) | Present |
+| Title, 4 pricing cards with original prices, 9 mailto links all `sales@ixitek.com`, old address absent, all anchors resolve | Pass |
+| Fonts load; no failed resources on page load | Pass |
+| Phone size (375 px): FAQ opens/closes, mobile menu works | Pass |
+
+### Updating the live site
+Pushes to `main` are not deployed automatically yet. To redeploy, pull the repository again from hPanel (Websites → fixifax.com → Advanced → Git → Deploy). For automatic deploys on every push, give the Hostinger GitHub app access to `tharunn08/fixifax` (GitHub → Settings → Applications → Hostinger → Configure → Repository access).
