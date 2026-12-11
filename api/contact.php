@@ -76,12 +76,15 @@ if ($origin !== '') {
 $storage = fx_storage();
 $reference = 'FX-' . gmdate('ymd') . '-' . strtoupper(bin2hex(random_bytes(3)));
 
-// Spam traps: hidden field filled in, or form sent within 2 seconds of loading.
-// Bots get a normal-looking success response and nothing is stored or sent.
+// Spam signals: hidden field filled in, or form sent within 2 seconds of loading.
+// Browser autofill can trip these for real people, so the enquiry is NOT dropped:
+// it is still saved and emailed, with "Possible spam" in the subject.
 $started = (int)($_POST['started'] ?? 0);
 $tooFast = $started > 0 && (int)(microtime(true) * 1000) - $started < 2000;
-if (trim((string)($_POST['website'] ?? '')) !== '' || $tooFast) {
-    finish($wantsJson, 200, ['ok' => true, 'reference' => $reference]);
+$honeypot = trim((string)($_POST['fx_hp'] ?? $_POST['website'] ?? '')) !== '';
+$suspect = $honeypot || $tooFast;
+if ($suspect) {
+    error_log("FixiFax contact form: $reference flagged as possible spam (" . ($honeypot ? 'hidden field filled' : 'sent within 2 s') . ')');
 }
 
 // Rate limit per IP address.
@@ -149,7 +152,7 @@ $cfg = fx_config();
 $received = new DateTimeImmutable('now', new DateTimeZone(FX_TIMEZONE));
 $pages = $in['pages'] === '' ? '—' : number_format((int)$in['pages']);
 $or = fn(string $v) => $v === '' ? '—' : $v;
-$subject = 'FixiFax enquiry — ' . TOPICS[$in['topic']] . ' — ' . $in['company'];
+$subject = ($suspect ? '[Possible spam] ' : '') . 'FixiFax enquiry — ' . TOPICS[$in['topic']] . ' — ' . $in['company'];
 $body = "New FixiFax sales enquiry\n\n"
     . "Reference:  $reference\n"
     . 'Received:   ' . $received->format('j M Y, H:i') . " IST\n"
@@ -211,7 +214,7 @@ if ($storage['dir'] !== null) {
         fputcsv($fh, array_map($safe, [
             $reference, $received->format('Y-m-d H:i:s'), TOPICS[$in['topic']], PLANS[$in['plan']], $in['name'], $in['email'],
             $in['company'], $in['phone'], $in['pages'], $in['carrier'], $in['message'], $in['source'], $ip,
-            fx_line($_SERVER['HTTP_USER_AGENT'] ?? '', 300), $mailStatus,
+            fx_line($_SERVER['HTTP_USER_AGENT'] ?? '', 300), $mailStatus . ($suspect ? ' (possible spam)' : ''),
         ]), ',', '"', '');
         fflush($fh);
         flock($fh, LOCK_UN);
